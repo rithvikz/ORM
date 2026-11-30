@@ -47,7 +47,7 @@ class Swiggy(models.Model):
 
 ## OUTPUT
 
-![alt text](fwdexp2.png)
+<img width="1437" height="865" alt="fwdexp2" src="https://github.com/user-attachments/assets/0da720c6-2182-4e64-a174-93abb7be8f8d" />
 
 ## RESULT
 Thus the program for creating E-commerce website database using ORM hass been executed successfully
