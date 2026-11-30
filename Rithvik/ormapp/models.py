@@ -1,11 +1,8 @@
 from django.db import models
-from django.contrib import admin
-class Employee (models.Model):
-    eid=models.CharField(max_length=20,help_text='Employee ID')
-    name=models.CharField(max_length=100)
-    salary=models.IntegerField()
-    age=models.IntegerField()
-    email=models.EmailField()
-class EmployeeAdmin(admin.ModelAdmin):
-    list_display=('eid','name','salary','age','email')
-    
+
+class Swiggy(models.Model):
+    restaurant_id = models.IntegerField()
+    restaurant_name = models.CharField(max_length=100)
+    food_name = models.CharField(max_length=100)
+    price = models.IntegerField()
+    rating = models.DecimalField(max_digits=3, decimal_places=1)

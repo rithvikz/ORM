@@ -1,5 +1,5 @@
 # Ex02 Django ORM Web Application
-## Date: 29.11.2026
+## Date: 30.11.2026
 
 ## AIM
 To develop a Django application to manage an online food delivery platform like Zomato/Swiggy using Object Relational Mapping (ORM).
@@ -23,30 +23,31 @@ Execute Django admin and create details for 10 books
 
 '''
 admin.py
-
 from django.contrib import admin
-from .models import Employee,EmployeeAdmin
-admin.site.register(Employee,EmployeeAdmin)
+from .models import Swiggy
+
+class SwiggyAdmin(admin.ModelAdmin):
+    list_display = ('restaurant_id', 'restaurant_name', 'food_name', 'price', 'rating')
+
+admin.site.register(Swiggy, SwiggyAdmin)
 
 models.py
 
 from django.db import models
-from django.contrib import admin
-class Employee (models.Model):
-    eid=models.CharField(max_length=20,help_text='Employee ID')
-    name=models.CharField(max_length=100)
-    salary=models.IntegerField()
-    age=models.IntegerField()
-    email=models.EmailField()
-class EmployeeAdmin(admin.ModelAdmin):
-    list_display=('eid','name','salary','age','email')
+
+class Swiggy(models.Model):
+    restaurant_id = models.IntegerField()
+    restaurant_name = models.CharField(max_length=100)
+    food_name = models.CharField(max_length=100)
+    price = models.IntegerField()
+    rating = models.DecimalField(max_digits=3, decimal_places=1)
     
 '''
 
 
 ## OUTPUT
 
-![alt text](fwdExp2.png)
+![alt text](fwdexp2.png)
 
 ## RESULT
 Thus the program for creating E-commerce website database using ORM hass been executed successfully
